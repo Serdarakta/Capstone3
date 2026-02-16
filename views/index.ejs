@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Capstone3" content="width=device-width, initial-scale=1.0">
+    <title>Capstone3</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <h1>Welcome to Capstone Project</h1>
+    <form class="contanier" action="/submit" method="POST">
+        <input type="text" name="Fname" placeholder="First Name">
+        <input type="text" name="Lname" placeholder="Last Name">
+        <input type="text" name="Header" placeholder="Header of the Blog">
+        <textarea class="blog" name="Content" placeholder="Content"></textarea>
+        <input class="sub" type="submit" value="OK">
+    </form>
+
+    <h2>Gönderiler</h2>
+    <% posts.forEach((post, index) => { %>
+      <div class="post-contanier">
+        <h3><%= post.Header %></h3>
+        <p><%= post.Content %></p>
+      </div>
+      <div class="edit">
+        <div>
+        <form action="/delete" method="post">
+          <input type="hidden" name="postIndex" value="<%= index %>">
+          <button type="submit">Bu formu sil</button>
+        </form>
+        </div>
+        <div>
+          <a href="/edit/<%= index %>">Change</a>
+        </div>
+      </div>
+    <% }) %>
+    
+</body>
+</html>
